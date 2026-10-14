@@ -395,6 +395,73 @@ textarea {
   fill: currentColor;
 }
 
+/* ---------- Filters ---------- */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.filters select {
+  height: 42px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  font-weight: 600;
+}
+.tabs {
+  display: inline-flex;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--surface-2);
+}
+.tab {
+  height: 34px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  font-weight: 700;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+.tab--active {
+  background: var(--brand);
+  color: #fff;
+}
+.filters__clear {
+  border: 0;
+  background: none;
+  color: var(--terracotta);
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: underline;
+}
+.filters__count {
+  margin-bottom: 18px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+}
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 48px 20px;
+  border: 2px dashed var(--border);
+  border-radius: var(--radius);
+  text-align: center;
+  color: var(--ink-2);
+}
+.empty__title {
+  color: var(--ink);
+  font-size: 20px;
+  font-weight: 800;
+}
+
 /* ---------- Property cards ---------- */
 .grid {
   display: grid;
