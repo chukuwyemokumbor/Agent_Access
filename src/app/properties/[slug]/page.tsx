@@ -8,6 +8,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Gallery } from "@/components/Gallery";
 import { PropertyCard } from "@/components/PropertyCard";
+import { JsonLd } from "@/components/JsonLd";
 
 // Every listing page is built ahead of time; unknown slugs are a 404.
 export const dynamicParams = false;
@@ -20,9 +21,13 @@ export async function generateMetadata(props: PageProps<"/properties/[slug]">): 
   const { slug } = await props.params;
   const p = propertyBySlug(slug);
   if (!p) return {};
+  const title = `${p.title} ${purposeLabel(p).toLowerCase()} in ${p.area}, Benin City`;
+  const description = `${formatPrice(p)}. ${p.description}`;
   return {
-    title: `${p.title} ${purposeLabel(p).toLowerCase()} in ${p.area}, Benin City | ${site.name}`,
-    description: `${formatPrice(p)}. ${p.description}`,
+    title,
+    description,
+    alternates: { canonical: `/properties/${p.slug}` },
+    openGraph: { title, description, url: `/properties/${p.slug}`, type: "article" },
   };
 }
 
@@ -40,6 +45,23 @@ export default async function PropertyPage(props: PageProps<"/properties/[slug]"
 
   return (
     <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "RealEstateListing",
+          name: `${p.title} in ${p.area}, Benin City`,
+          description: p.description,
+          url: `${site.url}/properties/${p.slug}`,
+          offers: {
+            "@type": "Offer",
+            price: p.price,
+            priceCurrency: "NGN",
+            businessFunction: p.purpose === "rent" ? "http://purl.org/goodrelations/v1#LeaseOut" : "http://purl.org/goodrelations/v1#Sell",
+            availability: "https://schema.org/InStock",
+          },
+          address: { "@type": "PostalAddress", addressLocality: "Benin City", addressRegion: "Edo", addressCountry: "NG" },
+        }}
+      />
       <Header />
       <main id="top" className="main">
         <div className="container detail">
