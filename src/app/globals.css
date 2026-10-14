@@ -6,7 +6,7 @@
   --surface-2: #f4ede2;
   --ink: #1c1917;
   --ink-2: #57534e;
-  --muted: #8a837b;
+  --muted: #6f6861;
   --border: rgba(28, 25, 23, 0.1);
 
   --brand: #0b7a55;
@@ -16,7 +16,9 @@
   --terracotta-soft: #fde7dc;
   --gold: #f2b33d;
   --gold-soft: #fdf0d2;
-  --whatsapp: #1fa855;
+  --whatsapp: #12813f;
+  /* Terracotta dark enough for white text (4.5:1). */
+  --terracotta-strong: #c2501f;
 
   --radius: 16px;
   --shadow: 0 10px 30px rgba(28, 25, 23, 0.08);
@@ -69,8 +71,28 @@ textarea {
   margin-inline: auto;
 }
 
+/* Visible only when focused, for keyboard users. */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 16px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+.skip-link:focus {
+  top: 12px;
+}
+
 .main {
   min-height: 60vh;
+}
+.main:focus {
+  outline: none;
 }
 
 /* ---------- Buttons ---------- */
@@ -478,7 +500,7 @@ textarea {
   color: #fff;
 }
 .step:nth-child(2) {
-  background: var(--terracotta);
+  background: var(--terracotta-strong);
 }
 .step:nth-child(3) {
   background: #13241d;
@@ -923,7 +945,7 @@ textarea {
   background: var(--brand);
 }
 .badge--sale {
-  background: var(--terracotta);
+  background: var(--terracotta-strong);
 }
 .card__type {
   position: absolute;
@@ -1258,5 +1280,74 @@ textarea {
   .footer__grid {
     grid-template-columns: 1fr;
     gap: 28px;
+  }
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 640px) {
+  .section {
+    padding: 48px 0;
+  }
+  .hero {
+    padding-top: 32px;
+  }
+  .hero-art {
+    max-height: 260px;
+  }
+  .filters {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .filters .tabs {
+    grid-column: 1 / -1;
+    justify-content: space-between;
+  }
+  .filters .tab {
+    flex: 1;
+  }
+  .filters select {
+    width: 100%;
+  }
+  .filters select:nth-of-type(3) {
+    grid-column: 1 / -1;
+  }
+  .channels {
+    grid-template-columns: 1fr;
+  }
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+  .contact__form {
+    padding: 20px;
+  }
+  .wa-float {
+    right: 14px;
+    bottom: 14px;
+    width: 52px;
+    height: 52px;
+  }
+  /* Keep the floating button from covering the last lines of the footer. */
+  .footer {
+    padding-bottom: 84px;
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+  .card:hover,
+  .area:hover,
+  .channel:hover,
+  .btn:hover,
+  .wa-float:hover {
+    transform: none;
   }
 }

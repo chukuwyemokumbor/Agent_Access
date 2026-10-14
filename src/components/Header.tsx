@@ -1,23 +1,38 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { NAV_LINKS, site, whatsappLink } from "@/data/site";
 import { Logo } from "./Logo";
 
 export function Header() {
   const [open, setOpen] = useState(false);
+  const header = useRef<HTMLElement>(null);
+  const toggle = useRef<HTMLButtonElement>(null);
 
-  // Close the mobile menu with Escape.
+  // While the mobile menu is open: focus its first link, close on Escape (returning focus
+  // to the menu button) or on a tap outside the header.
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    header.current?.querySelector<HTMLAnchorElement>(".nav a")?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      toggle.current?.focus();
+    };
+    const onPointer = (e: PointerEvent) => {
+      if (!header.current?.contains(e.target as Node)) setOpen(false);
+    };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    window.addEventListener("pointerdown", onPointer);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("pointerdown", onPointer);
+    };
   }, [open]);
 
   return (
-    <header className="header">
+    <header className="header" ref={header}>
       <div className="container header__inner">
         <Link href="/" className="header__brand" aria-label={`${site.name} home`}>
           <Logo />
@@ -39,6 +54,7 @@ export function Header() {
         </nav>
 
         <button
+          ref={toggle}
           type="button"
           className="menu-toggle"
           aria-expanded={open}

@@ -34,7 +34,7 @@ export default function Home() {
         }}
       />
       <Header />
-      <main id="top" className="main">
+      <main id="main" className="main" tabIndex={-1}>
         <Hero />
         <Properties />
         <Services />

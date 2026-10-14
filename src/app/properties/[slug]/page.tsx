@@ -63,7 +63,7 @@ export default async function PropertyPage(props: PageProps<"/properties/[slug]"
         }}
       />
       <Header />
-      <main id="top" className="main">
+      <main id="main" className="main" tabIndex={-1}>
         <div className="container detail">
           <nav className="breadcrumb" aria-label="Breadcrumb">
             <ol>
