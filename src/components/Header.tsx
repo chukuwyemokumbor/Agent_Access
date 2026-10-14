@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { NAV_LINKS, whatsappLink } from "@/data/site";
+import Link from "next/link";
+import { NAV_LINKS, site, whatsappLink } from "@/data/site";
 import { Logo } from "./Logo";
 
 export function Header() {
@@ -18,9 +19,9 @@ export function Header() {
   return (
     <header className="header">
       <div className="container header__inner">
-        <a href="#top" className="header__brand" aria-label="Home">
+        <Link href="/" className="header__brand" aria-label={`${site.name} home`}>
           <Logo />
-        </a>
+        </Link>
 
         <nav className={open ? "nav nav--open" : "nav"} id="main-nav" aria-label="Main">
           <ul>

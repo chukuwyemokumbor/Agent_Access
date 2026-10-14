@@ -18,11 +18,11 @@ export const site = {
 };
 
 export const NAV_LINKS = [
-  { href: "#properties", label: "Properties" },
-  { href: "#services", label: "Services" },
-  { href: "#areas", label: "Areas" },
-  { href: "#testimonials", label: "Reviews" },
-  { href: "#contact", label: "Contact" },
+  { href: "/#properties", label: "Properties" },
+  { href: "/#services", label: "Services" },
+  { href: "/#areas", label: "Areas" },
+  { href: "/#testimonials", label: "Reviews" },
+  { href: "/#contact", label: "Contact" },
 ];
 
 /** A WhatsApp chat link with an optional pre-filled message. */
