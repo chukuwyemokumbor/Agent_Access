@@ -369,6 +369,139 @@ textarea {
   }
 }
 
+/* ---------- Sections ---------- */
+.section {
+  padding: 64px 0;
+}
+.section__head {
+  max-width: 640px;
+  margin-bottom: 32px;
+}
+.section__title {
+  font-size: clamp(28px, 3.4vw, 40px);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  font-weight: 800;
+}
+.section__lead {
+  margin-top: 10px;
+  color: var(--ink-2);
+  font-size: 17px;
+}
+.icon {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  fill: currentColor;
+}
+
+/* ---------- Property cards ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 24px;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 2px 6px rgba(28, 25, 23, 0.04);
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow);
+}
+.card__media {
+  position: relative;
+}
+.card__art {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+}
+.badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+}
+.badge--rent {
+  background: var(--brand);
+}
+.badge--sale {
+  background: var(--terracotta);
+}
+.card__type {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.9);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+.card__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 18px 20px 20px;
+}
+.card__price {
+  color: var(--brand-dark);
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.card__title {
+  margin-top: 2px;
+  font-size: 17px;
+  font-weight: 700;
+}
+.card__area {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  color: var(--ink-2);
+  font-size: 15px;
+}
+.card__area .icon {
+  color: var(--terracotta);
+}
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 18px;
+  padding: 0;
+  list-style: none;
+}
+.facts li {
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: var(--surface-2);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.card__cta {
+  margin-top: auto;
+  height: 42px;
+}
+
 /* ---------- Footer ---------- */
 .footer {
   margin-top: 80px;
