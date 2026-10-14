@@ -3,6 +3,7 @@ import { Footer } from "@/components/Footer";
 import { Hero } from "@/components/Hero";
 import { Properties } from "@/components/Properties";
 import { Services } from "@/components/Services";
+import { Areas } from "@/components/Areas";
 
 export default function Home() {
   return (
@@ -12,6 +13,7 @@ export default function Home() {
         <Hero />
         <Properties />
         <Services />
+        <Areas />
       </main>
       <Footer />
     </>

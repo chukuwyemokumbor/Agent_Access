@@ -1,4 +1,6 @@
 :root {
+  --teal: #1f8a8a;
+  --teal-soft: #dcf2f1;
   --bg: #fbf7f0;
   --surface: #ffffff;
   --surface-2: #f4ede2;
@@ -504,6 +506,67 @@ textarea {
   .steps {
     grid-template-columns: 1fr;
   }
+}
+
+/* ---------- Areas ---------- */
+.areas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.area {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  height: 100%;
+  padding: 22px;
+  border-radius: var(--radius);
+  text-decoration: none;
+  transition: transform 0.2s;
+}
+.area:hover {
+  transform: translateY(-3px);
+}
+.area__name {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.area__about {
+  color: var(--ink-2);
+}
+.area__count {
+  margin-top: auto;
+  padding-top: 10px;
+  font-weight: 700;
+  font-size: 14px;
+}
+.area--green {
+  background: var(--brand-soft);
+}
+.area--green .area__count {
+  color: var(--brand-dark);
+}
+.area--terracotta {
+  background: var(--terracotta-soft);
+}
+.area--terracotta .area__count {
+  color: #b2431b;
+}
+.area--gold {
+  background: var(--gold-soft);
+}
+.area--gold .area__count {
+  color: #8a5a00;
+}
+.area--teal {
+  background: var(--teal-soft);
+}
+.area--teal .area__count {
+  color: #13696a;
 }
 
 /* ---------- Filters ---------- */
