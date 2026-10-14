@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Enquiries saved by the contact form when running locally
+/data/enquiries.jsonl
